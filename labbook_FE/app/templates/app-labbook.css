@@ -73,26 +73,21 @@ z-index         : 10;
 margin : 0 30px;
 }
 
-#logo
-{
-display             : inline-block;
-background-color    : transparent;
-align-items         : center;
-justify-content     : center;
-height              : 75px;
-margin-top          : 3px;
-margin-left         : 20px;
-margin-right        : 20px;
-padding-top         : 0.6rem;
+#logo {
+    position: flex;   
+    top: 10px;
+    left: 10px;
+    height: 75px;
 }
 
-#logo img
-{
-height      : auto;
-max-width   : 100%;
-margin      : 0 auto;
-display     : block;
+#logo img {
+    height: 95px;    
+    width: 160px;    
+    display: block;
+    margin-top: -10px; /* tala3 wala t'habet el logo  */
+    margin-left: 25px ; 
 }
+
 
 #content-login
 {
@@ -260,7 +255,7 @@ color : #FFF !important;
 
 .dropdown-color-link:hover
 {
-color : #000 !important;
+color : #744646 !important;
 }
 
 .page-title
@@ -284,6 +279,12 @@ align-items  : center;
 margin-left  : auto;
 margin-right : 0;
 }
+
+
+
+
+
+
 
 html[dir="rtl"] #user-info 
 {
@@ -340,8 +341,8 @@ display: block;
 .role-img-A
 {
 width               : 100px;
-height              : 26px;
-background-image    : url({{ url_for('static', filename='img/admin-profile.png') }});
+height              : 30px;
+background-image    : url({{ url_for('static', filename='img/admin-profile-3.png') }});
 background-repeat   : no-repeat;
 background-position : center;
 display             : inline-block;
@@ -350,8 +351,8 @@ display             : inline-block;
 .role-img-B
 {
 width               : 100px;
-height              : 26px;
-background-image    : url({{ url_for('static', filename='img/bio-profile.png') }});
+height              : 30px;
+background-image    : url({{ url_for('static', filename='img/bio-profile-2.png') }});
 background-repeat   : no-repeat;
 background-position : center;
 display             : inline-block;
@@ -604,14 +605,14 @@ color            : #FFF;
 .role-A a 
 {
 display    : block;
-background : #FC0 !important;
+background : #253E91 !important;
 padding    : 0px 10px;
 color      : #FFF !important; 
 }
 
 .role-A a:hover 
 {
-background      : #E89400 !important;
+background      : #6d88e2 !important;
 color           : #FFF !important;
 text-decoration : none !important; 
 }
@@ -619,14 +620,14 @@ text-decoration : none !important;
 .role-B a 
 {
 display    : block;
-background : #8330E2 !important;
+background : #00A651 !important;
 padding    : 0px 10px;
 color      : #FFF !important; 
 }
 
 .role-B a:hover 
 {
-background      : #42159B !important;
+background      : #7c7373 !important;
 color           : #FFF !important;
 text-decoration : none !important; 
 }
@@ -781,19 +782,23 @@ color           : #FFF !important;
 text-decoration : none !important; 
 }
 
-header .navbar-menu 
-{
-display   : flex; 
-flex-wrap  : wrap;
-gap        : 15px;
-margin     : 0; 
-padding    : 0; 
-background : #F7F7F7;
-border     : none;
-min-height : 26px;
-list-style : none;
-z-index    : 5;
+/*  el bar ( qualité / parametres / non conf ) */
+
+header .navbar-menu {
+    display       : flex;
+    flex-wrap     : wrap;
+    gap           : 15px;
+    margin        : 10px 0 0 auto; /* 10px top, auto à gauche pour pousser à droite */
+    padding       : 0;
+    background    : transparent;
+    border        : none;
+    min-height    : 26px;
+    list-style    : none;
+    z-index       : 5;
+    justify-content: flex-start;
+    align-items   : center;
 }
+
 
 .nav-cust-cont
 {
@@ -815,6 +820,7 @@ text-align     : center;
 justify-content : center;
 margin         : 0;
 }
+
 
 .nav-cust-btn button
 {
@@ -878,17 +884,12 @@ nav .btn-report:hover .report-content
 display : block;
 margin  : 0;
 }
+nav .setting {
+    background      : url({{ url_for('static', filename='img/param.png') }}) center center no-repeat;
+    display         : inline-block;
+    width           : 3.0em;
+    height          : 3.0em;
 
-nav .setting
-{
-background      : url({{ url_for('static', filename='img/param.png') }}) center center no-repeat;
-background-size : 100% 100%;
-display         : inline-block;
-width           : 3.0em;
-height          : 3.0em;
-vertical-align  : middle;
-content         : "";
-padding         : 0;
 }
 
 nav .setting:hover
@@ -974,50 +975,104 @@ text-decoration : none;
 color : #0056b3;
 }
 
-.module .admin-gest-role 
-{ 
-background : transparent url({{ url_for('static', filename='img/admin-gestion-role.png') }}) center top no-repeat;
+.module .links {
+    display: flex;
+    flex-wrap: wrap;       /* permet aux modules de passer à la ligne suivante */
+    gap: 10px;             /* espace entre les modules */
+}
+.module .links a {
+    flex: 1 1 calc(20% - 15px);
+    box-sizing: border-box;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
 }
 
-.module .admin-crea-profil 
-{ 
-background : transparent url({{ url_for('static', filename='img/admin-crea-profil.png') }}) center top no-repeat;
+/************* ADMIN COLOR LOGOS  *****************/
+
+
+
+.module .admin-gest-role { 
+    background: url("{{ url_for('static', filename='img/admin-gestion-role-2.png') }}") 
+                center center no-repeat;
+    background-size: contain; /* adapte l’image sans la déformer */
+    width: 93px;   /* largeur de l’icône */
+    height: 93px;  /* hauteur de l’icône */
 }
 
-.module .admin-preferences 
-{ 
-background : transparent url({{ url_for('static', filename='img/admin-preferences.png') }}) center top no-repeat;
+
+.module .admin-crea-profil { 
+    background: url("{{ url_for('static', filename='img/admin-crea-profil-2.png') }}") 
+                center center no-repeat;
+    background-size: contain; /* ajuste l’image sans la déformer */
+    width: 93px;   /* largeur de ton logo */
+    height: 93px;  /* hauteur de ton logo */
+}
+  
+
+.module .admin-preferences { 
+    background: url("{{ url_for('static', filename='img/admin-preferences-2.png') }}") 
+                center center no-repeat;
+    background-size: contain; 
+    width: 93px;   
+    height: 93px;  
 }
 
 .module .admin-referentiel
 { 
-background : transparent url({{ url_for('static', filename='img/admin-referentiel.png') }}) center top no-repeat;
+    background: url("{{ url_for('static', filename='img/admin-referentiel-2.png') }}") 
+                center center no-repeat;
+    background-size: contain; 
+    width: 93px;   
+    height: 93px; 
 }
 
-.module .admin-conf-cr
-{ 
-background : transparent url({{ url_for('static', filename='img/admin-conf-cr.png') }}) center top no-repeat;
+.module .admin-conf-cr { 
+    background: url("{{ url_for('static', filename='img/admin-conf-cr-2.png') }}") 
+                center center no-repeat;
+    background-size: contain; 
+    width: 93px;  
+    height: 93px;  
 }
 
-.module .admin-num-doss 
-{ 
-background : transparent url({{ url_for('static', filename='img/admin-conf-num-doss.png') }}) center top no-repeat;
+
+.module .admin-num-doss { 
+    background: url("{{ url_for('static', filename='img/admin-conf-num-doss-2.png') }}") 
+                center center no-repeat;
+    background-size: contain; 
+    width: 93px;   
+    height: 93px;  
 }
 
-.module .admin-connect
-{ 
-background : transparent url({{ url_for('static', filename='img/admin-connect.png') }}) center top no-repeat;
+.module .admin-connect { 
+    background: url("{{ url_for('static', filename='img/admin-connect-2.png') }}") 
+                center center no-repeat;
+    background-size: contain; /* adapte l’image sans déformation */
+    width: 93px;   /* largeur icône */
+    height: 93px;  /* hauteur icône */
 }
 
-.module .admin-gest-fact-0 
-{ 
-background : transparent url({{ url_for('static', filename='img/admin-gest-facture-0.png') }}) center top no-repeat;
+.module .admin-gest-fact-0 { 
+    background: url("{{ url_for('static', filename='img/admin-gest-facture-0.png') }}") 
+                center center no-repeat;
+    background-size: contain; /* adapte l’image sans la déformer */
+    width: 93px;   /* largeur de l’icône */
+    height: 93px;  /* hauteur de l’icône */
 }
 
-.module .admin-gest-fact-1 
-{ 
-background : transparent url({{ url_for('static', filename='img/admin-gest-facture-1.png') }}) center top no-repeat;
+
+.module .admin-gest-fact-1 { 
+    background: url("{{ url_for('static', filename='img/admin-gest-facture-2.png') }}") 
+                center center no-repeat;
+    background-size: contain; /* adapte l’image sans la déformer */
+    width: 93px;   /* largeur de l’icône */
+    height: 93px;  /* hauteur de l’icône */
 }
+
+
+
 
 .module .admin-qualite-0
 { 
@@ -1029,30 +1084,54 @@ background : transparent url({{ url_for('static', filename='img/admin-module-qua
 background : transparent url({{ url_for('static', filename='img/admin-module-qualite-1.png') }}) center top no-repeat;
 }
 
+
+/************* BIOLOGISTE COLOR LOGOS  *****************/
 .module .f-list-bio 
 { 
-background : transparent url({{ url_for('static', filename='img/f-list-bio.png') }}) center top no-repeat;
+background : transparent url("{{ url_for('static', filename='img/bio-2.jpeg') }}")
+                center center no-repeat;
+    background-size: contain; /* adapte l’image sans la déformer */
+    width: 93px;   /* largeur de l’icône */
+    height: 93px;  /* hauteur de l’icône */
 }
+
 
 .module .b-list-bio 
 { 
-background : transparent url({{ url_for('static', filename='img/b-list-bio.png') }}) center top no-repeat;
+background : transparent url("{{ url_for('static', filename='img/bio-04.png') }}") 
+            center top no-repeat;
+            background-size: contain;
+            width: 93px;
+            height: 93px;
 }
 
 .module .prel-bio 
 { 
-background : transparent url({{ url_for('static', filename='img/prel-bio.png') }}) center top no-repeat;
+background : transparent url("{{ url_for('static', filename='img/bio-1.jpeg') }}")
+            center center no-repeat;
+            background-size: contain;
+            width: 93px;
+            height: 93px;
 }
 
 .module .res-bio 
 { 
-background : transparent url({{ url_for('static', filename='img/res-bio.png') }}) center top no-repeat;
+background : transparent url("{{ url_for('static', filename='img/bio-6.png') }}") 
+            center center no-repeat;
+            background-size: contain;
+            width: 93px;
+            height: 93px;
+
 }
 
 .module .home-qualite 
 { 
 background : transparent url({{ url_for('static', filename='img/home-qualite.png') }}) center top no-repeat;
 }
+
+
+/************* TECHNICIEN COLOR LOGOS  *****************/
+
 
 .module .f-list-tec 
 { 
@@ -1074,19 +1153,34 @@ background : transparent url({{ url_for('static', filename='img/prel-tec.png') }
 background : transparent url({{ url_for('static', filename='img/res-tec.png') }}) center top no-repeat;
 }
 
+
+
+/************* SECRETAIRE COLOR LOGOS  *****************/
 .module .f-list-sec 
 { 
-background : transparent url({{ url_for('static', filename='img/f-list-sec.png') }}) center top no-repeat;
+background : transparent url("{{ url_for('static', filename='img/f-list-sec-2.png') }}") 
+            center center no-repeat;
+            background-size: contain;
+            width: 93px;
+            height: 93px;
 }
 
 .module .new-dos-ext-sec
 { 
-background : transparent url({{ url_for('static', filename='img/new-dos-ext-sec.png') }}) center top no-repeat;
+background : transparent url("{{ url_for('static', filename='img/new-dos-ext-sec-2.png') }}")
+            center center no-repeat;
+            background-size: contain;
+            width: 93px;
+            height: 93px;
 }
 
 .module .new-dos-int-sec
 { 
-background : transparent url({{ url_for('static', filename='img/new-dos-int-sec.png') }}) center top no-repeat;
+background : transparent url("{{ url_for('static', filename='img/new-dos-int-sec-2.png') }}") 
+            center center no-repeat;
+            background-size: contain;
+            width: 93px;
+            height: 93px;
 }
 
 .module .emergency 
@@ -1098,18 +1192,18 @@ background : transparent url({{ url_for('static', filename='img/urgence.png') }}
 {
 max-width : 800px;
 margin    : 0 auto;
-word-wrap : break-word; /* need with Firefox */
+word-wrap : break-word; 
 }
 
 .links a
 {
-color           : #555 !important;
+color           : #252525 !important;
 text-decoration : none !important;
 }
 
 .links a:hover
 {
-color           : #F18739 !important;
+color           : #2980e4 !important;
 }
 
 .home-stat
@@ -1411,7 +1505,7 @@ font-size: 15px;
 
     #logo img 
     {
-    content   : url({{ url_for('static', filename='img/logo_small.png') }});
+    content   : url("{{ url_for('static', filename='img/logo_small.png') }}");
     max-width : 50px;
     height    : auto;
     margin    : 0;
@@ -2116,3 +2210,4 @@ font-size: 15px;
     box-sizing : border-box;
     }
 }
+

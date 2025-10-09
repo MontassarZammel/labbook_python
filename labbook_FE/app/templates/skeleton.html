@@ -18,7 +18,6 @@
     <script src="{{ url_for('static', filename='js/app-labbook.js') }}?1" nonce="{{ session['nonce'] }}"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {# bring custom style build with some data from DB #}
     {{ custom_style()|safe }}
     {% endblock %}
 </head>
@@ -30,25 +29,55 @@
         {% block header %}
         <header id="page-header">
             <a href="{{ session['server_ext'] }}/homepage" id="logo">
-                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ _("LabBook") }}">
+                <img src="{{ url_for('static', filename='img/logo-01.png') }}" alt="{{ _("LabBook") }}">
             </a>
 
             {% include 'menu.html' %}
 
-            <div id="user-info">
-                <div class="icon-messaging text-center me-1">
-                    <a href="{{ session['server_ext'] }}/list-messages">
-                        <i class="bi bi-chat me-1"></i>
-                        <span id="nb_msg_unread" class="fs-4 fw-bold text-danger"></span>
+            <div id="user-info" class="d-flex align-items-center">
+                <style>
+    .btn-subscribe {
+    background-color: #105D97;
+    color: white !important;
+    border: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    cursor: pointer; /* Ajouté */
+}
+    .btn-subscribe:hover {
+        background-color: #0591AF;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .btn-subscribe i {
+        font-size: 0.9rem;
+    }
+</style>
+<div class="subscribe-btn me-3">
+    <a href="{{ session['server_ext'] }}/sub" class="btn-subscribe">
+        <i class="bi bi-star-fill me-1"></i> Obtenir plus
+    </a>
+</div>
+                <div class="icon-messaging text-center me-2">
+                    <a href="{{ session['server_ext'] }}/list-messages" class="text-dark position-relative">
+                        <i class="bi bi-chat fs-4"></i>
+                        <span id="nb_msg_unread" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
                     </a>
                 </div>
+
+
                 <div id="header_name" class="name me-1"></div>
                 <div class="dropdown role role-img-{{ session['user_role']|safe }} role-{{ session['user_role']|safe }} me-1">
                     <button class="btn" type="button" id="dropdownRole" data-bs-toggle="dropdown" aria-expanded="false"></button>
                     <ul class="dropdown-menu" aria-labelledby="dropdownRole">
-                        <li><a class="dropdown-item" href="{{ session['server_ext'] }}/disconnect">{{ _('Déconnexion') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ session['server_ext'] }}/setting-pwd-user/homepage/{{ session['user_id'] }}">{{ _('Passer Au plan supérieur') }}</a></li>
                         <li><a class="dropdown-item" href="{{ session['server_ext'] }}/det-staff/homepage/{{ session['user_id'] }}">{{ _('Editer utilisateur') }}</a></li>
                         <li><a class="dropdown-item" href="{{ session['server_ext'] }}/setting-pwd-user/homepage/{{ session['user_id'] }}">{{ _('Editer mot de passe') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ session['server_ext'] }}/disconnect">{{ _('Déconnexion') }}</a></li>
                     </ul>
                 </div>
             </div>
@@ -69,83 +98,218 @@
     </div><!-- close page -->
     {% include 'popup/popup_wait.html' %}
     {% include 'popup/popup_toast.html' %}
+
+<!-- Modal Abonnement Premium -->
+<!-- <div class="modal fade" id="premiumModal" tabindex="-1" aria-labelledby="premiumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-2">
+                <h4 class="modal-title w-100 text-center fw-bold" id="premiumModalLabel">Forfait recommandé pour vous</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-5 py-3">
+                <div class="premium-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h2 class="fw-bold mb-0 fs-2">Premium</h2>
+                        <span class="badge bg-primary px-3 py-2">POPULAIRE</span>
+                    </div>
+                    
+                    <div class="price-section mb-3">
+                        <span class="price-symbol">$</span>
+                        <span class="price-amount">20</span>
+                        <span class="price-period">USD / mois</span>
+                    </div>
+                    
+                    <p class="text-muted mb-3">Accès étendu à des modèles plus intelligents</p>
+                    
+                    <button class="btn btn-primary w-100 py-2 mb-3 fw-semibold">
+                        Obtenir Premium
+                    </button>
+                    
+                    <div class="features-list">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-primary"></i>
+                                    <span>GPT-5 avec raisonnement avancé</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-primary"></i>
+                                    <span>Limites étendues pour messages</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-primary"></i>
+                                    <span>Génération d'images rapide</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-primary"></i>
+                                    <span>Mémoire et contexte étendus</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-primary"></i>
+                                    <span>Recherche approfondie</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-primary"></i>
+                                    <span>Projets et GPT personnalisés</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-primary"></i>
+                                    <span>Génération de vidéos Sora</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-primary"></i>
+                                    <span>Agent Codex</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal-xl {
+        max-width: 950px;
+    }
+    
+    .premium-card {
+        background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+        border-radius: 20px;
+        padding: 2rem 2.5rem;
+    }
+    
+    .price-section {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+    }
+    
+    .price-symbol {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .price-amount {
+        font-size: 4rem;
+        font-weight: 700;
+        color: #333;
+        line-height: 1;
+    }
+    
+    .price-period {
+        font-size: 1rem;
+        color: #666;
+        margin-left: 8px;
+    }
+    
+    .features-list {
+        margin-top: 1rem;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+    }
+    
+    .feature-item i {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+    
+    .modal-header .btn-close {
+        margin: 0;
+    }
+    
+    .modal-content {
+        border: none;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+    
+    .badge.bg-primary {
+        background-color: #6366f1 !important;
+        font-size: 0.85rem;
+    }
+</style>
+ -->
+
+
+
 </body>
+
+
+
+
 {% endblock %}
 
 <script type="text/javascript" nonce="{{ session['nonce'] }}">
 var username = "{{ session['user_name']|safe}}" ;
 
-function load_username()
-{
-var name      = ''             ;
-var firstname = "{{ session['user_firstname']|safe}}" ;
-var lastname  = "{{ session['user_lastname']|safe}}" ;
+function load_username() {
+    var name = '';
+    var firstname = "{{ session['user_firstname']|safe}}";
+    var lastname = "{{ session['user_lastname']|safe}}";
 
-    if ( firstname )
-    name = firstname + ' ' + lastname ;
-    
-    if ( !name )
-    name = username ;  
+    if (firstname)
+        name = firstname + ' ' + lastname;
 
-$("#header_name").text( name ) ;
+    if (!name)
+        name = username;
+
+    $("#header_name").text(name);
 }
 
-function download_file( type, filename, type_ref, ref)
-{
-    try
-    {
-        if ( type_ref == "PROC" )
-        {
-        var id_user = {{ session['user_id']|safe}} ;
+function download_file(type, filename, type_ref, ref) {
+    try {
+        if (type_ref == "PROC") {
+            var id_user = {{ session['user_id']|safe}};
+            var param = '{ "id_user":' + id_user + ', "type":"' + type_ref + '", "ref":' + ref + '}';
 
-        var param = '{ "id_user":' + id_user + ', "type":"' + type_ref + '", "ref":' + ref + '}' ;
-
-            $.ajax( 
-            {
+            $.ajax({
                 type: "POST",
                 url: "{{ session['server_ext'] }}/services/quality/trace/download",
                 dataType: 'json',
                 contentType: "application/json; charset=utf-8",
                 data: param,
-                error: function(ret)
-                {
-                console.log("ERROR POST trace download") ;
+                error: function(ret) {
+                    console.log("ERROR POST trace download");
                 }
-            } ) ;
+            });
         }
 
-    window.open("{{ session['server_ext'] }}/download-file/type/" + type + "/name/" + filename + "/ref/" + type_ref + "/" + ref, "_blank") ;
-    }
-    catch(err)
-    {
-    alert("{{ _("Une erreur est survenue") }}") ; 
+        window.open("{{ session['server_ext'] }}/download-file/type/" + type + "/name/" + filename + "/ref/" + type_ref + "/" + ref, "_blank");
+    } catch (err) {
+        alert("{{ _('Une erreur est survenue') }}");
     }
 }
 
-function nb_msg_unread()
-{
-    $.ajax( 
-    {
+function nb_msg_unread() {
+    $.ajax({
         type: "GET",
         url: "{{ session['server_ext'] }}/services/quality/message/unread/{{ session['user_id']|safe}}",
-        success: function(ret)
-        {
+        success: function(ret) {
             if (ret == 0) $("#nb_msg_unread").text("");
             else $("#nb_msg_unread").text(ret);
         },
-        error: function(ret)
-        {
-        console.log("ERROR GET nb msg unread") ;
+        error: function(ret) {
+            console.log("ERROR GET nb msg unread");
         }
-    } ) ;
+    });
 }
 
-$( document ).ready( function()
-{
-load_username() ;
-nb_msg_unread() ;
-setInterval(nb_msg_unread, 30000);
-} ) ;
+$(document).ready(function() {
+    load_username();
+    nb_msg_unread();
+    setInterval(nb_msg_unread, 30000);
+});
 </script>
 {% block add_script %}
 {% endblock %}

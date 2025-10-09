@@ -17,7 +17,7 @@
                 <div id="logo">
                     <h1>
                         <a href="{{ session['server_ext'] }}/">
-                            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="{{ _("LabBook") }}">
+                            <img src="{{ url_for('static', filename='img/logo-01.png') }}" alt="{{ _("LabBook") }}">
                         </a>
                     </h1>
                 </div>
@@ -29,17 +29,17 @@
                     <h2 class="page-title"><span>{{ _("Contributeurs") }}</span></h2>
                     <div class="d-lg-flex justify-content-center">
                         <div class="col-lg-7 {% if locale == 'ar' %}me-auto ms-3{% else %}ms-auto me-3{% endif %}">
-                        <p>{{ _("LabBook est un logiciel de gestion de laboratoire Opensource.") }}</p>
-                        <p>{{ _("LabBook est co-financé par l'Agence Française de Développement (AFD) et la Fondation Mérieux.") }}</p>
-                        <p>{{ _("Le projet PROALAB est basé à l'Organisation Ouest Africaine de la Santé (OOAS) et fait partie du Plan Stratégique des Laboratoires de l'OOAS. Le projet est financé par la Banque allemande de développement (KFW) et contribue à LabBook depuis 2024 pour améliorer le réseau de surveillance épidémiologique et les systèmes de laboratoire dans l'espace CEDEAO.") }}</p>
-                        <p>{{ _("La société Epiconcept a développé le logiciel LabBook jusqu'en 2019.") }}<br />
+                        <p>{{ _("Labplus est un logiciel de gestion de laboratoire Opensource.") }}</p>
+                        <p>{{ _("Labplus est co-financé par l'Agence Française de Développement (AFD) et la Fondation Mérieux.") }}</p>
+                        <p>{{ _("Le projet PROALAB est basé à l'Organisation Ouest Africaine de la Santé (OOAS) et fait partie du Plan Stratégique des Laboratoires de l'OOAS. Le projet est financé par la Banque allemande de développement (KFW) et contribue à Labplus depuis 2024 pour améliorer le réseau de surveillance épidémiologique et les systèmes de laboratoire dans l'espace CEDEAO.") }}</p>
+                        <p>{{ _("La société Epiconcept a développé le logiciel Labplus jusqu'en 2019.") }}<br />
                            {{ _("La société &AElig;GL&Eacute; a pris le relais à partir de 2020.") }}</p>
-                        <p>© LabBook / Fondation Mérieux :<br>
+                        <!-- <p>© Labplus / Fondation Mérieux :<br>
                             <a href="https://www.lab-book.org" onclick="window.open('https://www.lab-book.org', 'globe'); return false;">https://www.lab-book.org</a>
                         </p>
                         <p>© Société &AElig;GL&Eacute; :<br>
                             <a href="https://www.aegle.fr" onclick="window.open('https://www.aegle.fr', 'AEGLE'); return false;">https://www.aegle.fr</a>
-                        </p>
+                        </p> -->
                         <p>{{ _("Le logiciel est sous licence GNU.") }}</p>
                     </div>
                     <div class="col-lg-5 {% if locale == 'ar' %}ms-auto{% else %}me-auto{% endif %}" style="text-align: center;">

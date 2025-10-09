@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang='{{ locale }}' {% if locale == 'ar' %}dir="rtl"{% else %}dir="ltr"{% endif %}>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link href="{{ url_for('static', filename='img/favicon.ico') }}" rel="shortcut icon" type="image/x-icon">
+    <link href="{{ url_for('static', filename='vendor/bootstrap/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" media="screen, print" rel="stylesheet" type="text/css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Abonnement Premium - LabPlus</title>    
+
+    <style>
+        /* ton style inchangé */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+        .back-btn:hover { transform: translateX(-5px); color: white; }
+        .subscription-container { max-width: 1200px; margin: 0 auto; padding: 80px 20px 60px; }
+        .page-title { text-align: center; color: white; font-size: 3rem; font-weight: 700; margin-bottom: 20px; }
+        .page-subtitle { text-align: center; color: rgba(255, 255, 255, 0.9); font-size: 1.3rem; margin-bottom: 60px; }
+        .premium-card { background: white; border-radius: 30px; padding: 60px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); max-width: 900px; margin: 0 auto; }
+        .card-header-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .plan-title { font-size: 3.5rem; font-weight: 800; color: #1a1a1a; margin: 0; }
+        .popular-badge { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 28px; border-radius: 50px; font-weight: 600; font-size: 1rem; letter-spacing: 1px; }
+        .price-section { display: flex; align-items: baseline; gap: 8px; margin-bottom: 30px; }
+        .price-symbol { font-size: 2.5rem; font-weight: 600; color: #333; }
+        .price-amount { font-size: 6rem; font-weight: 800; color: #1a1a1a; line-height: 1; }
+        .price-period { font-size: 1.3rem; color: #666; margin-left: 10px; }
+        .description { font-size: 1.3rem; color: #555; margin-bottom: 40px; line-height: 1.6; }
+        .subscribe-btn { width: 100%; padding: 20px; font-size: 1.3rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 15px; color: white; transition: all 0.3s ease; margin-bottom: 50px; cursor: pointer; }
+        .subscribe-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4); }
+        .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .feature-item { display: flex; align-items: flex-start; gap: 15px; padding: 20px; background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%); border-radius: 15px; transition: transform 0.2s; }
+        .feature-item:hover { transform: translateX(5px); }
+        .feature-icon { font-size: 1.8rem; color: #667eea; flex-shrink: 0; margin-top: 2px; }
+        .feature-text { font-size: 1.1rem; color: #333; line-height: 1.5; }
+        .features-title { font-size: 2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 30px; text-align: center; }
+        @media (max-width: 768px) {
+            .premium-card { padding: 40px 30px; }
+            .page-title { font-size: 2rem; }
+            .plan-title { font-size: 2.5rem; }
+            .price-amount { font-size: 4rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .card-header-section { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="{{ session['server_ext'] }}/homepage" class="back-btn">
+        <i class="bi bi-arrow-left-circle"></i>
+    </a>
+
+    <div class="subscription-container">
+        <h1 class="page-title">Passez au Premium</h1>
+        <p class="page-subtitle">Débloquez tout le potentiel de notre module Qualité</p>
+
+        <div class="premium-card">
+            <div class="card-header-section">
+                <h2 class="plan-title">Premium</h2>
+                <span class="popular-badge">POPULAIRE</span>
+            </div>
+
+            <div class="price-section">
+                <span class="price-symbol">€</span>
+                <span class="price-amount">20</span>
+                <span class="price-period">EUR / mois</span>
+            </div>
+
+            <p class="description">
+                Accès étendu à des modèles plus intelligents et à toutes les fonctionnalités avancées pour optimiser votre expérience LabPlus.
+            </p>
+
+            <!-- ✅ BOUTON MODIFIÉ -->
+            <button class="subscribe-btn" id="subscribe-btn">
+                <i class="bi bi-star-fill me-2"></i>
+                S'abonner maintenant
+            </button>
+
+            <h3 class="features-title">Tout ce qui est inclus</h3>
+            <div class="features-grid">
+                <!-- Tes features inchangées -->
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Administration de l'application bien organisé</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Limites étendues pour les messages et chargements</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Génération d'images étendue et plus rapide</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Utilisation étendue de la mémoire et du contexte</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Recherche approfondie étendue et mode agent</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Projets, tâches, GPT personnalisés</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Génération de vidéos Sora</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Agent Codex pour assistance avancée</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+    <!-- ✅ SCRIPT POUR CRÉER LA SESSION STRIPE -->
+    <script>
+        document.getElementById("subscribe-btn").addEventListener("click", async () => {
+            try {
+                const response = await fetch("/create-checkout-session", { method: "POST" });
+                const data = await response.json();
+
+                if (data.url) {
+                    window.location.href = data.url; // redirige vers Stripe Checkout
+                } else {
+                    alert("Erreur : " + JSON.stringify(data));
+                }
+            } catch (err) {
+                console.error("Erreur:", err);
+                alert("Impossible de créer la session de paiement.");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -2534,10 +2534,9 @@ CREATE TABLE `profile_role` (
 
 LOCK TABLES `profile_role` WRITE;
 /*!40000 ALTER TABLE `profile_role` DISABLE KEYS */;
-INSERT INTO `profile_role` VALUES (1,'2025-06-05 01:00:23',0,1,'Administrateur','Y','#FFCC00','#E89400','#FFFFFF'),(2,'2025-06-05 01:00:23',0,13,'API','Y','#EEEEEE','#DDDDDD','#FFFFFF'),(3,'2025-06-05 01:00:23',0,2,'Biologiste','Y','#8330E2','#42159B','#FFFFFF'),(4,'2025-06-05 01:00:23',0,10,'Gestionnaire de stock','Y','#452ED1','#292EBE','#FFFFFF'),(5,'2025-06-05 01:00:23',0,12,'Laboratoire','Y','#BB2688','#A52396','#FFFFFF'),(6,'2025-06-05 01:00:23',0,11,'Personnel','Y','#EEEEEE','#DDDDDD','#FFFFFF'),(7,'2025-06-05 01:00:23',0,9,'Prescripteur','Y','#996633','#623201','#FFFFFF'),(8,'2025-06-05 01:00:23',0,8,'Qualiticien','Y','#E23176','#AB2759','#FFFFFF'),(9,'2025-06-05 01:00:23',0,4,'Secrétaire','Y','#EF8839','#D36818','#FFFFFF'),(10,'2025-06-05 01:00:23',0,7,'Secrétaire avancé','Y','#EF8839','#D36818','#FFFFFF'),(11,'2025-06-05 01:00:23',0,3,'Technicien','Y','#29B4ED','#1499D2','#FFFFFF'),(12,'2025-06-05 01:00:23',0,5,'Technicien avancé','Y','#29B4ED','#1499D2','#FFFFFF'),(13,'2025-06-05 01:00:23',0,6,'Technicien qualiticien','Y','#29B4ED','#1499D2','#FFFFFF'),(16,'2025-06-05 01:00:23',0,14,'Préleveur','Y','#66994F','#3D5B2F','#FFFFFF'),(17,'2025-06-05 01:00:23',0,15,'Agent','Y','#FFFFFF','#E3E3E3','#000000');
+INSERT INTO `profile_role` VALUES (1,'2025-06-05 01:00:23',0,1,'Administrateur','Y','#253E91','#6d88e2','#FFFFFF'),(2,'2025-06-05 01:00:23',0,13,'API','Y','#EEEEEE','#DDDDDD','#FFFFFF'),(3,'2025-06-05 01:00:23',0,2,'Biologiste','Y','#00A651','#7c7373','#FFFFFF'),(4,'2025-06-05 01:00:23',0,10,'Gestionnaire de stock','Y','#452ED1','#292EBE','#FFFFFF'),(5,'2025-06-05 01:00:23',0,12,'Laboratoire','Y','#BB2688','#A52396','#FFFFFF'),(6,'2025-06-05 01:00:23',0,11,'Personnel','Y','#EEEEEE','#DDDDDD','#FFFFFF'),(7,'2025-06-05 01:00:23',0,9,'Prescripteur','Y','#996633','#623201','#FFFFFF'),(8,'2025-06-05 01:00:23',0,8,'Qualiticien','Y','#F15A29','#c48b78','#FFFFFF'),(9,'2025-06-05 01:00:23',0,4,'Secrétaire','Y','#5FACDF','#e2e1e0ff','#FFFFFF'),(10,'2025-06-05 01:00:23',0,7,'Secrétaire avancé','Y','#EF8839','#D36818','#FFFFFF'),(11,'2025-06-05 01:00:23',0,3,'Technicien','Y','#F4D03F','#383b3bff','#FFFFFF'),(12,'2025-06-05 01:00:23',0,5,'Technicien avancé','Y','#29B4ED','#1499D2','#FFFFFF'),(13,'2025-06-05 01:00:23',0,6,'Technicien qualiticien','Y','#29B4ED','#1499D2','#FFFFFF'),(16,'2025-06-05 01:00:23',0,14,'Préleveur','Y','#66994F','#3D5B2F','#FFFFFF'),(17,'2025-06-05 01:00:23',0,15,'Agent','Y','#FFFFFF','#E3E3E3','#000000');
 /*!40000 ALTER TABLE `profile_role` ENABLE KEYS */;
 UNLOCK TABLES;
-
 --
 -- Table structure for table `record_file`
 --
@@ -4729,3 +4728,21 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2025-07-08 17:10:07
+
+
+
+
+
+-- CREATE TABLE quality_settings (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     code VARCHAR(50) NOT NULL,
+--     active BOOLEAN DEFAULT FALSE
+-- );
+
+
+
+-- INSERT INTO quality_settings (code, active) VALUES ('lOGLwjl9X9t', FALSE);
+-- INSERT INTO quality_settings (code, active) VALUES ('FVLJ9jqpTm4', FALSE);
+-- INSERT INTO quality_settings (code, active) VALUES ('dDd4yTB1dwD', FALSE);
+-- INSERT INTO quality_settings (code, active) VALUES ('WqgOHqq8s9N', FALSE);
+-- INSERT INTO quality_settings (code, active) VALUES ('nwNj3B1hGC5', FALSE);

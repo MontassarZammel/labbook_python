@@ -11,7 +11,6 @@
 # ###########################################
 #   Imports
 # ###########################################
-
 import os
 import logging
 import requests
@@ -19,11 +18,16 @@ import json
 import random
 import uuid
 
+
+# from stripe_routes import stripe_routes
+
+
+
+
 from logging.handlers import WatchedFileHandler
 from datetime import datetime, date, timedelta
 from urllib.parse import quote
-
-from flask import Flask, render_template, render_template_string, request, session, redirect, send_file, Response, url_for, jsonify
+from flask import Flask, render_template, render_template_string, request, session, redirect, send_file, Response, url_for, jsonify , Blueprint
 from flask_babel import Babel
 
 from app.models.Logs import Logs
@@ -60,8 +64,12 @@ def prep_log(logger_name, log_file, level=logging.INFO):
 prep_log('log_front', '/home/apps/logs/log_front.log')
 
 log = logging.getLogger('log_front')
-
 app = Flask(__name__)
+
+#### test ####
+# app.register_blueprint(stripe_routes)
+############
+
 app.config.from_object('default_settings')
 
 config_envvar = 'LOCAL_SETTINGS'
@@ -505,6 +513,79 @@ app.jinja_env.globals.update(has_permission_by_ser=has_permission_by_ser)
 # Routes Flask pages
 # ######################################
 
+
+
+@app.route('/sub')
+def subscription_page():
+    # Vérifiez que l'utilisateur est connecté si nécessaire
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    
+    return render_template('subscription.html')
+
+
+
+
+
+
+
+
+######################
+#### static mode #####
+######################
+@app.route("/verify-quality-code", methods=["POST"])
+def verify_quality_code():
+    data = request.get_json()
+    entered_code = data.get("code")
+
+    # Exemple avec un code statique :
+    SECRET_CODE = "1234"
+
+    if entered_code == SECRET_CODE:
+        return jsonify({"success": True})
+    else:
+        return jsonify({"success": False})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#########################################
+#########################################
 @app.route("/")
 def index():
     if not session or 'current_page' not in session:
@@ -8012,3 +8093,4 @@ def labbook_css():
 @app.route('/app-swagger-api.yaml')
 def swagger_api():
     return Response(render_template('app-swagger-api.yaml'), mimetype='text/yaml')
+
