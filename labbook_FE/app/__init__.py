@@ -19,11 +19,6 @@ import random
 import uuid
 
 
-# from stripe_routes import stripe_routes
-
-
-
-
 from logging.handlers import WatchedFileHandler
 from datetime import datetime, date, timedelta
 from urllib.parse import quote
@@ -66,9 +61,6 @@ prep_log('log_front', '/home/apps/logs/log_front.log')
 log = logging.getLogger('log_front')
 app = Flask(__name__)
 
-#### test ####
-# app.register_blueprint(stripe_routes)
-############
 
 app.config.from_object('default_settings')
 
