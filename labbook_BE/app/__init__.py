@@ -21,8 +21,6 @@ from flask import Flask
 from flask_restful import Api
 from flask_cors import CORS
 
-from authlib.integrations.flask_oauth2 import AuthorizationServer, ResourceProtector
-from authlib.oauth2.rfc6749 import grants
 from app.security.oauth_routes import bp_oauth, authorization
 
 from app.models.Logs import Logs
@@ -45,7 +43,7 @@ from app.services.ReportRest import *
 from app.services.ResultRest import *
 from app.services.SettingRest import *
 from app.services.LiteRest import *
-
+from app.services.PaymentRest import *
 LANGUAGES = {
     'fr_FR': 'French',
     'en_GB': 'English',
@@ -447,6 +445,8 @@ api.add_resource(ZipCityDelAll,         '/services/setting/zipcity/delete/all')
 api.add_resource(ZipCityDet,            '/services/setting/zipcity/det/<int:id_item>')
 api.add_resource(ZipCityList,           '/services/setting/zipcity/list')
 api.add_resource(ZipCitySearch,         '/services/setting/zipcity/search')
+api.add_resource(PaymentStart,  '/services/payment/start')
+api.add_resource(PaymentStatus, '/services/payment/status/<string:email>')
 
 log.info(Logs.fileline() + ' : LABBOOK_BE is ready')
 

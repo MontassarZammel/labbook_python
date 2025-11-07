@@ -4729,20 +4729,3 @@ UNLOCK TABLES;
 
 -- Dump completed on 2025-07-08 17:10:07
 
-
-
-
-
--- CREATE TABLE quality_settings (
---     id INT AUTO_INCREMENT PRIMARY KEY,
---     code VARCHAR(50) NOT NULL,
---     active BOOLEAN DEFAULT FALSE
--- );
-
-
-
--- INSERT INTO quality_settings (code, active) VALUES ('lOGLwjl9X9t', FALSE);
--- INSERT INTO quality_settings (code, active) VALUES ('FVLJ9jqpTm4', FALSE);
--- INSERT INTO quality_settings (code, active) VALUES ('dDd4yTB1dwD', FALSE);
--- INSERT INTO quality_settings (code, active) VALUES ('WqgOHqq8s9N', FALSE);
--- INSERT INTO quality_settings (code, active) VALUES ('nwNj3B1hGC5', FALSE);

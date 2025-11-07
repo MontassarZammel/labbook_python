@@ -3,189 +3,209 @@
 
 {% block head %}
 {{ super() }}
-    <title>{{ _("Accueil") }}</title>
-    <script src="{{ url_for('static', filename='vendor/js/Chart.min.js') }}"></script>
+<title>{{ _("Accueil") }}</title>
+<script src="{{ url_for('static', filename='vendor/js/Chart.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
 <div id="content" class="text-center">
-    <div class="inner text-center">
-        <div id="main">
-            <h2 class="page-title page-title-color"><span>{{ _("Accueil") }}</span></h2>
+  <div class="inner text-center">
+    <div id="main">
+      <h2 class="page-title page-title-color"><span>{{ _("Accueil") }}</span></h2>
 
-            {% if session['user_role'] == 'A' %}
-            <div class="module">
-                <div class="links">
-                    {% if has_permission("SETTING_38") %}
-                    <a href="{{ session['server_ext'] }}/setting-pref" class="list-group-item icon-module admin-preferences">{{ _("Préférences") }}</a>
-                    {% endif %}
-                    {% if has_permission("ADMIN_1") %}
-                    <a href="{{ session['server_ext'] }}/setting-roles-and-rights" class="list-group-item icon-module admin-gest-role">{{ _("Gestion des rôles") }}</a>
-                    {% endif %}
-                    {% if has_permission("SETTING_39") %}
-                    <a href="{{ session['server_ext'] }}/setting-users" class="list-group-item icon-module admin-crea-profil">{{ _("Gestion des utilisateurs") }}</a>
-                    {% endif %}
-                    {% if has_permission("SETTING_42") %}
-                    <a href="{{ session['server_ext'] }}/setting-analyzes" class="list-group-item icon-module admin-referentiel">{{ _("Référentiel des analyses") }}</a>
-                    {% endif %}
-                    {% if has_permission("SETTING_52") %}
-                    <a href="{{ session['server_ext'] }}/setting-dicts" class="list-group-item icon-module admin-conf-cr">{{ _("Dictionnaires") }}</a>
-                    {% endif %}
-                    {% if has_permission("SETTING_54") %}
-                    <a href="{{ session['server_ext'] }}/setting-backup" class="list-group-item icon-module admin-num-doss">{{ _("Gestion des sauvegardes") }}</a>
-                    {% endif %}
-                    {% if has_permission("SETTING_48") %}
-                    <a href="{{ session['server_ext'] }}/list-analyzers" class="list-group-item icon-module admin-connect">{{ _("Configuration des analyseurs") }}</a>
-                    {% endif %}
-                    {% if has_permission("SETTING_38") %}
-                    <a href="#" id="pref_bill" onclick="change_pref('facturation');" class="list-group-item icon-module admin-gest-fact-{{ session['pref_bill'] }}">{{ _("Gestion de la Facturation") }}</a>
-                    {% endif %}
+      {% if session['user_role'] == 'A' %}
+      <div class="module">
+        <div class="links">
+          {% if has_permission("SETTING_38") %}
+          <a href="{{ session['server_ext'] }}/setting-pref" class="list-group-item icon-module admin-preferences">{{ _("Préférences") }}</a>
+          {% endif %}
+          {% if has_permission("ADMIN_1") %}
+          <a href="{{ session['server_ext'] }}/setting-roles-and-rights" class="list-group-item icon-module admin-gest-role">{{ _("Gestion des rôles") }}</a>
+          {% endif %}
+          {% if has_permission("SETTING_39") %}
+          <a href="{{ session['server_ext'] }}/setting-users" class="list-group-item icon-module admin-crea-profil">{{ _("Gestion des utilisateurs") }}</a>
+          {% endif %}
+          {% if has_permission("SETTING_42") %}
+          <a href="{{ session['server_ext'] }}/setting-analyzes" class="list-group-item icon-module admin-referentiel">{{ _("Référentiel des analyses") }}</a>
+          {% endif %}
+          {% if has_permission("SETTING_52") %}
+          <a href="{{ session['server_ext'] }}/setting-dicts" class="list-group-item icon-module admin-conf-cr">{{ _("Dictionnaires") }}</a>
+          {% endif %}
+          {% if has_permission("SETTING_54") %}
+          <a href="{{ session['server_ext'] }}/setting-backup" class="list-group-item icon-module admin-num-doss">{{ _("Gestion des sauvegardes") }}</a>
+          {% endif %}
+          {% if has_permission("SETTING_48") %}
+          <a href="{{ session['server_ext'] }}/list-analyzers" class="list-group-item icon-module admin-connect">{{ _("Configuration des analyseurs") }}</a>
+          {% endif %}
+          {% if has_permission("SETTING_38") %}
+          <a href="#" id="pref_bill" onclick="change_pref('facturation');"
+             class="list-group-item icon-module admin-gest-fact-{{ session['pref_bill'] }}">{{ _("Gestion de la Facturation") }}</a>
+          {% endif %}
 
-                    <!-- Bouton Management de la Qualité -->
-                    {% if has_permission("SETTING_38") %}
-<a href="#" id="btn_quality"
-   class="list-group-item icon-module admin-qualite-{{ session['pref_quality'] }}"
-   {% if session['pref_quality'] == 0 %}
-       data-bs-toggle="modal" data-bs-target="#qualityModal"
-   {% else %}
-       onclick="change_pref('qualite')"
-   {% endif %}>
-   {{ _("Management de la Qualité") }}
-</a>
+          {% if has_permission("SETTING_38") %}
+          <a href="#" id="btn_quality"
+             class="list-group-item icon-module admin-qualite-{{ session['pref_quality'] }}"
+             data-bs-toggle="modal" data-bs-target="#qualityModal">
+            {{ _("Management de la Qualité") }}
+      
+          </a>
+          {% endif %}
 
-                    {% endif %}
 
-                    <!-- Modal pour entrer le code -->
-                    <div class="modal fade" id="qualityModal" tabindex="-1" aria-labelledby="qualityModalLabel" aria-hidden="true">
-                      <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                          <div class="modal-header">
-                            <h5 class="modal-title" id="qualityModalLabel">{{ _("Activation Management Qualité") }}</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                          </div>
-                          <div class="modal-body">
-                            <p>{{ _("Veuillez entrer le code pour activer le module de qualité :") }}</p>
-                            <input type="password" id="qualityCode" class="form-control" placeholder="Code secret">
-                            <div id="qualityError" class="text-danger mt-2 d-none">{{ _("Code incorrect, réessayez.") }}</div>
-                          </div>
-                          <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Annuler") }}</button>
-                            <button type="button" class="btn btn-primary" onclick="verifyQualityCode()">{{ _("Valider") }}</button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+          <div class="modal fade" id="qualityModal" tabindex="-1" aria-labelledby="qualityModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="qualityModalLabel">{{ _("Activation Management Qualité") }}</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
                 </div>
-                {% if args['stat_backup'] == 'OK' %}
-                <div class="text-end"><i class="fs-4 bi bi-database-check text-success me-1" title="{{ _("Dernière sauvegarde OK") }}"></i> <small>{{ args['date_backup'] }}</small></div>
-                {% else %}
-                <div class="text-end"><i class="fs-4 bi bi-database-x text-danger me-1" title="{{ _("Dernière sauvegarde") }}"></i> <small>{{ args['date_backup'] }}</small></div>
-                {% endif %}
-            </div>
-            {% else %}
-            <div class="module">
-                <div class="links {% if args['nb_emer'] > 0 %}mw-100 mx-5{% endif %}">
-                    {# ... tout ton code pour les autres rôles (inchangé) ... #}
+                <div class="modal-body" id="qualityModalBody">
+                  <p>{{ _("Chargement...") }}</p>
                 </div>
-                {% if args['stat_backup'] == 'OK' %}
-                <div class="text-end"><i class="fs-4 bi bi-database-check text-success me-1" title="{{ _("Dernière sauvegarde OK") }}"></i> <small>{{ args['date_backup'] }}</small></div>
-                {% else %}
-                <div class="text-end"><i class="fs-4 bi bi-database-x text-danger me-1" title="{{ _("Dernière sauvegarde") }}"></i> <small>{{ args['date_backup'] }}</small></div>
-                {% endif %}
+              </div>
             </div>
-            {% endif %}
+          </div>
         </div>
+
+        {% if args['stat_backup'] == 'OK' %}
+        <div class="text-end"><i class="fs-4 bi bi-database-check text-success me-1"
+            title="{{ _('Dernière sauvegarde OK') }}"></i> <small>{{ args['date_backup'] }}</small></div>
+        {% else %}
+        <div class="text-end"><i class="fs-4 bi bi-database-x text-danger me-1"
+            title="{{ _('Dernière sauvegarde') }}"></i> <small>{{ args['date_backup'] }}</small></div>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="module">
+        <div class="links {% if args['nb_emer'] > 0 %}mw-100 mx-5{% endif %}">
+          {# autres rôles inchangés #}
+        </div>
+      </div>
+      {% endif %}
     </div>
+  </div>
 </div>
 {% endblock %}
 
 {% block add_script %}
 <script type="text/javascript" nonce="{{ session['nonce'] }}">
 {% if session['user_role'] not in ('A','P','K') %}
-var pieData = [{value: "{{ args['nb_rec_bio'] }}", label: "{{ _("Biologique") }}", color: "#8330E2"}, {value: "{{ args['nb_rec_tech'] }}", label: "{{ _("Technique") }}", color: "#00ADEE"}] ;
+var pieData = [
+  { value: "{{ args['nb_rec_bio'] }}", label: "{{ _('Biologique') }}", color: "#8330E2" },
+  { value: "{{ args['nb_rec_tech'] }}", label: "{{ _('Technique') }}", color: "#00ADEE" }
+];
 {% endif %}
-var val_bill    = {{ session['pref_bill'] }} ;
-var val_quality = {{ session['pref_quality'] }} ;
 
-function change_pref(pref_name)
-{
-    let prec_val = val_bill ;    
-    let val      = 0 ;
-    let ico      = "admin-gest-fact-" ;
+var val_bill = {{ session['pref_bill'] }};
+var val_quality = {{ session['pref_quality'] }};
 
-    if (pref_name == "qualite")
-    {
-        prec_val = val_quality ;
-        ico      = "admin-qualite-" ;
+
+const userEmail = "{{ session.get('user_email', '') }}".trim();
+const encodedEmail = userEmail ? encodeURIComponent(userEmail) : "";
+
+
+function change_pref(pref_name) {
+  let prec_val = val_bill;
+  let val = 0;
+  let ico = "admin-gest-fact-";
+
+  if (pref_name === "qualite") {
+    prec_val = val_quality;
+    ico = "admin-qualite-";
+  }
+
+  if (prec_val === 0) val = 1;
+  if (pref_name === "qualite") val_quality = val; else val_bill = val;
+
+  $.ajax({
+    type: "POST",
+    url: "{{ session['server_ext'] }}/services/default/name/" + pref_name + "/val/" + val,
+    success: function() {
+      $("." + ico + prec_val).addClass(ico + val);
+      $("." + ico + val).removeClass(ico + prec_val);
+      window.location = "{{ session['server_ext'] }}/homepage";
+    },
+    error: function() {
+      alert({{ _("Une erreur est survenue lors de l'enregistrement") | tojson }});
     }
-
-    if (prec_val == 0)
-        val = 1 ;
-
-    if (pref_name == "qualite")
-        val_quality = val ;
-    else
-        val_bill = val ;
-
-    $.ajax({
-       type: "POST",
-       url: "{{ session['server_ext'] }}/services/default/name/" + pref_name + "/val/" + val,
-       success: function(data) {
-           console.log("SUCCESS POST change pref") ;
-           $("." + ico + prec_val).addClass(ico + val) ;
-           $("." + ico + val).removeClass(ico + prec_val) ;
-
-           window.location = "{{ session['server_ext'] }}/homepage" ;
-       },
-       error: function(data) {
-           console.log("ERROR POST change pref") ;
-           alert("{{ _("Une erreur est survenue lors de l'enregistrement") }}") ;
-       }
-    });
+  });
 }
 
-// ---- Fonction de vérification du code qualité ----
-function verifyQualityCode() {
-    let code = $("#qualityCode").val();
-
-    $.ajax({
-        type: "POST",
-        url: "{{ url_for('verify_quality_code') }}",  // backend route
-        data: JSON.stringify({code: code}),
-        contentType: "application/json",
-        success: function(response) {
-            if (response.success) {
-                $("#qualityModal").modal("hide");
-                change_pref('qualite');
-            } else {
-                $("#qualityError").removeClass("d-none");
-            }
-        },
-        error: function() {
-            alert("{{ _('Erreur de communication avec le serveur') }}");
-        }
-    });
+function renderActiveModal() {
+  const body = document.getElementById("qualityModalBody");
+  if (!body) return;
+  body.innerHTML = `
+    <div class="text-center p-2">
+      <h6 class="text-success fw-bold mb-2">{{ _('Votre abonnement Premium est actif !') }}</h6>
+      <p class="mb-0">{{ _('Vous pouvez fermer cette fenêtre et utiliser le module de Qualité.') }}</p>
+    </div>
+  `;
 }
 
-$( document ).ready( function() {
-    {% if session['user_role'] not in ('A','P','K') %}
-    let rec_num = "" ;
-    {% if args['record'] %}
-        {% if session['record_period'] == 1070 %}
-            rec_num = {{ args['record']['num_dos_mois'] }} ;
-        {% else %}
-            rec_num = {{ args['record']['num_dos_an'] }} ;
-        {% endif %}
-        rec_num = fmt_num_rec(rec_num, {{ session['record_format'] }}, {{ session['record_period'] }});
-        $("#num_rec").html(rec_num) ;
-    {% endif %}
-    new Chart(document.getElementById("chart").getContext("2d")).Pie(pieData) ;
-    {% endif %}
+
+function renderInactiveModal() {
+  const body = document.getElementById("qualityModalBody");
+  if (!body) return;
+  body.innerHTML = `
+    <div class="text-center">
+      <p>{{ _('Vous devez souscrire à l’abonnement Premium pour activer le module de Qualité.') }}</p>
+      <a class="btn btn-primary w-100 mt-2" href="{{ session['server_ext'] }}/sub">{{ _("S'abonner maintenant") }}</a>
+    </div>
+  `;
+}
+
+
+function wireQualityButton(isActive) {
+  const btn = $("#btn_quality");
+  const badge = $("#badgePremium");
+
+
+  btn.off("click").removeAttr("data-bs-toggle data-bs-target");
+
+  if (isActive) {
+    badge.removeClass("d-none");
+    btn.on("click", function () {
+      renderActiveModal();
+      const m = new bootstrap.Modal(document.getElementById("qualityModal"));
+      m.show();
+    });
+  } else {
+    badge.addClass("d-none");
+    btn.on("click", function () {
+      renderInactiveModal();
+      const m = new bootstrap.Modal(document.getElementById("qualityModal"));
+      m.show();
+    });
+  }
+}
+
+
+async function checkSubscriptionOnce() {
+  try {
+    if (!encodedEmail) {
+      wireQualityButton(false);
+      return;
+    }
+    const res = await fetch(`{{ session['server_ext'] }}/services/payment/status/${encodedEmail}`);
+    if (!res.ok) throw new Error("Status fetch failed: " + res.status);
+    const data = await res.json();
+    const isActive = !!(data && data.active === true);
+    wireQualityButton(isActive);
+  } catch (e) {
+    console.error("Status check failed:", e);
+
+    wireQualityButton(false);
+  }
+}
+
+$(document).ready(function () {
+  checkSubscriptionOnce();
 });
 </script>
 {% endblock %}
+
 {% else %}
 <script type="text/javascript" nonce="{{ session['nonce'] }}">
-window.location = "{{ session['server_ext'] }}/disconnect" ;
+window.location = "{{ session['server_ext'] }}/disconnect";
 </script>
 {% endif %}

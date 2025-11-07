@@ -10,7 +10,7 @@
     <title>Abonnement Premium - LabPlus</title>    
 
     <style>
-        /* ton style inchangé */
+      
         body {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
@@ -74,16 +74,16 @@
             </div>
 
             <div class="price-section">
-                <span class="price-symbol">€</span>
-                <span class="price-amount">20</span>
-                <span class="price-period">EUR / mois</span>
+                <span class="price-symbol">DT</span>
+                <span class="price-amount">50</span>
+                <span class="price-period">TND / mois</span>
             </div>
 
             <p class="description">
                 Accès étendu à des modèles plus intelligents et à toutes les fonctionnalités avancées pour optimiser votre expérience LabPlus.
             </p>
 
-            <!-- ✅ BOUTON MODIFIÉ -->
+          
             <button class="subscribe-btn" id="subscribe-btn">
                 <i class="bi bi-star-fill me-2"></i>
                 S'abonner maintenant
@@ -91,38 +91,98 @@
 
             <h3 class="features-title">Tout ce qui est inclus</h3>
             <div class="features-grid">
-                <!-- Tes features inchangées -->
-                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Administration de l'application bien organisé</span></div>
-                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Limites étendues pour les messages et chargements</span></div>
-                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Génération d'images étendue et plus rapide</span></div>
-                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Utilisation étendue de la mémoire et du contexte</span></div>
-                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Recherche approfondie étendue et mode agent</span></div>
-                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Projets, tâches, GPT personnalisés</span></div>
-                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Génération de vidéos Sora</span></div>
-                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Agent Codex pour assistance avancée</span></div>
+              
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Administration de l'application bien organisé.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Gestion complète d'organigramme et activités du laboratoire.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Suivi et organisation du personnel du laboratoire.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Gestion des prescripteurs et de leurs relations avec le laboratoire.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Suivi, maintenance et gestion du matériel du laboratoire.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Gestion des fournisseurs et des partenariats externes.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Centralisation et consultation des manuels de procédures.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Gestion et mise à jour des procédures internes du laboratoire.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Suivi des non-conformités ainsi que gestion du contrôle qualité interne et externe pour garantir la fiabilité des résultats du laboratoire.</span></div>
+                <div class="feature-item"><i class="bi bi-check-circle-fill feature-icon"></i><span class="feature-text">Planification et compte-rendu des réunions d’équipe.</span></div>
             </div>
         </div>
     </div>
 
     <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 
-    <!-- ✅ SCRIPT POUR CRÉER LA SESSION STRIPE -->
-    <script>
-        document.getElementById("subscribe-btn").addEventListener("click", async () => {
-            try {
-                const response = await fetch("/create-checkout-session", { method: "POST" });
-                const data = await response.json();
+<script>
+  
+  function showError(message) {
+    const existing = document.getElementById("emailErrorModal");
+    if (!existing) {
+      const modalHtml = `
+        <div class="modal fade" id="emailErrorModal" tabindex="-1" aria-labelledby="emailErrorLabel" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="emailErrorLabel">Erreur</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+              </div>
+              <div class="modal-body" id="emailErrorBody"></div>
+              <div class="modal-footer">
+                <a href="{{ session['server_ext'] }}/setting-users" class="btn btn-primary">Ouvrir les infos utilisateur</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+    const body = document.getElementById("emailErrorBody");
+    if (body) body.textContent = message;
 
-                if (data.url) {
-                    window.location.href = data.url; // redirige vers Stripe Checkout
-                } else {
-                    alert("Erreur : " + JSON.stringify(data));
-                }
-            } catch (err) {
-                console.error("Erreur:", err);
-                alert("Impossible de créer la session de paiement.");
-            }
-        });
-    </script>
+    if (window.bootstrap && bootstrap.Modal) {
+      const modal = new bootstrap.Modal(document.getElementById("emailErrorModal"));
+      modal.show();
+    } else {
+      alert(message);
+    }
+  }
+
+
+  const userEmail = "{{ session.get('user_email', '') }}".trim();
+  console.log("user_email:", userEmail || "not set");
+
+
+  function looksLikeEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  document.getElementById("subscribe-btn").addEventListener("click", async () => {
+    try {
+      if (!userEmail || !looksLikeEmail(userEmail)) {
+        showError("Aucune adresse e-mail valide trouvée. Veuillez renseigner l’e-mail dans la fiche utilisateur puis réessayer.");
+        return;
+      }
+
+      const response = await fetch("{{ session['server_ext'] }}/services/payment/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: userEmail })
+      });
+
+  
+      if (!response.ok) {
+        showError("Le serveur a retourné une erreur (" + response.status + ").");
+        return;
+      }
+      const data = await response.json();
+
+      if (data && data.checkout_url) {
+        window.location.href = data.checkout_url;
+      } else {
+        showError("Erreur : impossible de créer la session de paiement.");
+      }
+    } catch (err) {
+      console.error("Erreur:", err);
+      showError("Impossible de communiquer avec le serveur de paiement.");
+    }
+  });
+</script>
+
+
 </body>
 </html>

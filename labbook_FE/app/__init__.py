@@ -24,11 +24,9 @@ from datetime import datetime, date, timedelta
 from urllib.parse import quote
 from flask import Flask, render_template, render_template_string, request, session, redirect, send_file, Response, url_for, jsonify , Blueprint
 from flask_babel import Babel
-
 from app.models.Logs import Logs
 from app.models.Constants import Constants
 from app.models.Form import Form
-
 LANGUAGES = {
     'fr_FR': 'French',
     'en_GB': 'English',
@@ -85,6 +83,10 @@ else:
 # app.config["CACHE_TYPE"] = "null"  # NOTE : Use if flask keep translation in cache
 
 babel = Babel(app)
+
+
+
+
 
 
 @app.before_request
@@ -294,6 +296,7 @@ def get_user_data(login):
             session['user_id_role']   = json['role_pro']
             session['user_name']      = json['username']
             session['user_firstname'] = json['firstname']
+            session['user_email']     = json['email']
             session['user_lastname']  = json['lastname']
             session['user_locale']    = json['locale']
             session['user_side_account'] = json['side_account']
@@ -516,7 +519,13 @@ def subscription_page():
     return render_template('subscription.html')
 
 
+@app.route("/success")
+def payment_success():
+    return render_template("payment_success.html")
 
+@app.route("/cancel")
+def payment_cancel():
+    return render_template("payment_cancel.html")
 
 
 
@@ -546,12 +555,39 @@ def verify_quality_code():
 
 
 
-
-
-
-
-
-
+@app.route('/services/payment/status/<email>')
+def check_payment_status(email):
+    """
+    Endpoint API pour vérifier le statut d'abonnement d'un utilisateur
+    Utilisé par le JavaScript côté client pour la vérification en temps réel
+    """
+    try:
+        log.info(Logs.fileline() + f' : API check payment status for email={email}')
+        
+        # Sécurité : vérifier que l'utilisateur demande son propre statut
+        session_email = session.get('user_email', '')
+        
+        if not session_email:
+            log.warning(Logs.fileline() + ' : No user_email in session')
+            return jsonify({'active': False, 'error': 'Not authenticated'}), 401
+        
+        # Décoder l'email de l'URL et comparer
+        decoded_email = unquote(email)
+        
+        if session_email != decoded_email:
+            log.warning(Logs.fileline() + f' : Email mismatch: session={session_email}, requested={decoded_email}')
+            return jsonify({'active': False, 'error': 'Unauthorized'}), 403
+        
+        # Vérifier le statut d'abonnement via Stripe
+        is_active = Payment.get_user_subscription_status(session_email)
+        
+        log.info(Logs.fileline() + f' : Subscription status for {session_email} = {is_active}')
+        
+        return jsonify({'active': is_active}), 200
+        
+    except Exception as e:
+        log.error(Logs.fileline() + f' : Error in check_payment_status: {e}')
+        return jsonify({'active': False, 'error': 'Internal server error'}), 500
 
 
 
@@ -809,6 +845,29 @@ def homepage(login=''):
     except requests.exceptions.RequestException as err:
         log.error(Logs.fileline() + ' : requests pref_bill failed, err=%s , url=%s', err, url)
 
+    # ========== NOUVEAU : Vérification de l'abonnement Premium ==========
+    # Check subscription status for Quality module access
+    try:
+        user_email = session.get('user_email', '')
+        subscription_active = False
+        
+        if user_email:
+            subscription_active = Payment.get_user_subscription_status(user_email)
+            log.info(Logs.fileline() + f' : Subscription status for {user_email} = {subscription_active}')
+        else:
+            log.warning(Logs.fileline() + ' : No user_email in session for subscription check')
+        
+        # Stocker dans la session pour une utilisation facile dans les templates
+        session['subscription_active'] = subscription_active
+        session.modified = True
+        
+    except Exception as err:
+        log.error(Logs.fileline() + f' : Error checking subscription status, err={err}')
+        # En cas d'erreur, on met False par sécurité
+        session['subscription_active'] = False
+        session.modified = True
+    # ===================================================================
+
     if 'user_role' not in session:
         log.info(Logs.fileline() + ' : TRACE Labbook_FE homepage no user_role in session => Login')
         return render_template('login.html', rand=random.randint(0, 999))  # nosec B311
@@ -931,7 +990,6 @@ def homepage(login=''):
         log.info(Logs.fileline() + ' : TRACE homepage processing time = ' + str(dt_time_req))
 
         return render_template('homepage.html', args=json_data, rand=random.randint(0, 999))  # nosec B311
-
 
 # --------------------
 # --- Setting page ---
